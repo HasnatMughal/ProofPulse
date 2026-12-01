@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+
+
+p,li,input{
+  font-size: 14px;
+}
+
+li{
+  list-style: none;
+}
