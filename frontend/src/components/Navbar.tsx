@@ -6,6 +6,7 @@ import React, { useEffect, useState } from 'react'
 import Logo from './Logo'
 import { LayoutDashboardIcon, Layers, MessageSquareQuote, Heart, SlidersHorizontal, Crown, XIcon } from 'lucide-react'
 import getUser from '@/lib/getUser'
+import Image from 'next/image'
 
 function Navbar() {
     const pathName = usePathname()
@@ -37,6 +38,9 @@ function Navbar() {
         checkAuth()
     }, [router, pathName])
 
+    
+
+    console.log(user)
     if (pathName === "/login" || pathName === "/signup" || pathName.startsWith('/testimonials/submit') || pathName.startsWith('/embed')) {
         return null
     }
@@ -62,7 +66,7 @@ function Navbar() {
                 </ul>
                 <div className='flex gap-2 items-center  self-start p-2 border-white/10 w-full'>
                     <div className='flex items-center gap-2'>
-                        <div className='w-12 h-12 flex items-center justify-center bg-purple-400 text-white rounded-full border border-gray-200'>{user?.userName?.slice(0, 2).toUpperCase()}</div>
+                       {user?.avatar ? <Image src={user?.avatar} alt='user-pic' /> :  <div className='w-12 h-12 flex items-center justify-center bg-gray-800 text-white rounded-full border border-gray-200'>{user?.userName?.slice(0, 2).toUpperCase()}</div>}
                         <div>
                             <h2 className='font-semibold capitalize '>{user?.userName}</h2>
                             <p className='text-gray-400 text-xs'>{user?.email}</p>
@@ -87,7 +91,7 @@ function Navbar() {
                 </ul>
                 <div className='flex gap-2 items-center mt-auto self-start border-b p-2 border-white/10 w-full'>
                     <div className='flex items-center gap-2'>
-                        <div className='w-12 h-12 flex items-center justify-center bg-purple-400 text-white rounded-full border border-gray-200'>{user?.userName?.slice(0, 2).toUpperCase()}</div>
+                        {user?.avatar ? <Image src={user?.avatar} width={48} height={48} className='rounded-full' alt='user-pic' /> :  <div className='w-12 h-12 flex items-center justify-center bg-gray-800 text-white rounded-full border border-gray-200'>{user?.userName?.slice(0, 2).toUpperCase()}</div>}
                         <div>
                             <h2 className='font-semibold capitalize '>{user?.userName}</h2>
                             <p className='text-gray-400 text-xs'>{user?.email}</p>
