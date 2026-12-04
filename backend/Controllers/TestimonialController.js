@@ -89,7 +89,7 @@ async function approveTestimonial(req,res){
         if(userPlan === 'free' && testimonial.isApproved === false){
             const testimonialsCount = await Testimonial.countDocuments({projectId :project._id, isApproved: true})
 
-            if(testimonialsCount >= 5){
+            if(testimonialsCount >= 10){
                 return res.status(403).json({message:"Only 5 testimonials are allowed in the free tier."})
             }
         }

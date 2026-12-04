@@ -1,7 +1,7 @@
 const mongoose = require('mongoose')
 const User = require('../Models/User')
 const express = require('express')
-const { signUp, login, updateData, updatePassword } = require('../Controllers/authController')
+const { signUp, login, updateData, updatePassword, logout } = require('../Controllers/authController')
 const verifyToken = require('../middlewares/verifyToken')
 
 const router = express.Router()
@@ -22,6 +22,8 @@ router.get('/me', verifyToken ,async(req,res) => {
 
 router.patch('/updateData', verifyToken, updateData)
 router.patch('/updatePassword', verifyToken, updatePassword)
+
+router.post('/logout', verifyToken, logout)
 
 
 module.exports = router

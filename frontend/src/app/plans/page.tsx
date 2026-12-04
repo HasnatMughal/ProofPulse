@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 
 const FREE_FEATURES = [
   "1 Active Project",
-  "Up to 5 Testimonials",
+  "Up to 10 Testimonials",
   "Embeddable Wall of Love",
   "ProofPulse Branding",
 ];

@@ -66,7 +66,7 @@ function Navbar() {
                 </ul>
                 <div className='flex gap-2 items-center  self-start p-2 border-white/10 w-full'>
                     <div className='flex items-center gap-2'>
-                       {user?.avatar ? <Image src={user?.avatar} alt='user-pic' /> :  <div className='w-12 h-12 flex items-center justify-center bg-gray-800 text-white rounded-full border border-gray-200'>{user?.userName?.slice(0, 2).toUpperCase()}</div>}
+                       {user?.avatar ? <Image src={user?.avatar} alt='user-pic' width={48} height={48} className='rounded-full' />  :  <div className='w-12 h-12 flex items-center justify-center bg-gray-800 text-white rounded-full border border-gray-200'>{user?.userName?.slice(0, 2).toUpperCase()}</div>}
                         <div>
                             <h2 className='font-semibold capitalize '>{user?.userName}</h2>
                             <p className='text-gray-400 text-xs'>{user?.email}</p>

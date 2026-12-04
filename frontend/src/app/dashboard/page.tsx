@@ -57,12 +57,12 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen w-full bg-slate-50/70">
-      {/* Top Search & Action Bar */}
+    
       <div className="bg-white border-b border-gray-200/80 px-6 py-4  top-0 z-10">
         <div className="max-w-6xl mx-auto flex md:flex-row flex-col items-center justify-between gap-4">
           <form
             onSubmit={(e) => e.preventDefault()}
-            className="flex items-center flex-1 max-w-md gap-2"
+            className="flex items-center flex-1 max-w-xl gap-2"
           >
             <Input
               text={searchValue}
@@ -83,7 +83,7 @@ export default function Dashboard() {
 
           <button
             onClick={() => router.push("/projects")}
-            className="bg-slate-900 w-full justify-center hover:bg-slate-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+            className="bg-slate-900 w-full justify-center hover:bg-slate-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-xs cursor-pointer max-w-sm"
           >
             <Plus className="w-4 h-4" />
             New Project
@@ -126,7 +126,7 @@ export default function Dashboard() {
                 Click on any project to manage its reviews and embed code
               </p>
             </div>
-            <span className="text-xs font-medium flex items-center justify-center text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
+            <span className="text-xs font-medium  flex items-center justify-center text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">
               {filteredProjects.length} Total
             </span>
           </div>
