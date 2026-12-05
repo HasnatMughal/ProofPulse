@@ -15,7 +15,7 @@ app.use(express.json())
 app.use(cookieParser())
 
 app.use(cors({
-    origin: "https://proof-pulse-one.vercel.app/",
+    origin: "https://proof-pulse-one.vercel.app",
     credentials:true
 }))
 
@@ -23,6 +23,8 @@ app.use((req,res,next) => {
     console.log(req.path, req.method)
     next()
 })
+
+app.set("trust proxy", 1);
 
 app.use('/api/auth', UserRouter )
 
