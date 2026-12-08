@@ -2,6 +2,7 @@
 
 import Input from "@/components/Input"
 import Logo from "@/components/Logo"
+import LogoDark from "@/components/LogoDark"
 import { apiClient } from "@/lib/apiClient"
 import Link from "next/link"
 import { redirect, useRouter } from "next/navigation"
@@ -34,7 +35,7 @@ export default function SignUp(){
     return(
         <div className="mx-auto w-full min-h-screen flex items-center justify-center bg-gray-300">
             <div className="bg-white dark:bg-[#121212]  w-full max-w-sm px-4 rounded-2xl shadow-xl flex flex-col py-12  gap-4 items-center border border-gray-100 dark:border-gray-800">
-                <Logo />
+                <LogoDark />
                 <form action="" className=" flex flex-col gap-4" onSubmit={(e) => {
                     e.preventDefault()
                     handleSubmit()
@@ -56,7 +57,7 @@ export default function SignUp(){
                 <button type="submit" className="w-full px-4 text-white py-2 rounded-2xl bg-amber-400 hover:bg-amber-500">Register</button>
   </form>
   {showMsg === true ? <p className="text-green-500">User registered successfully</p> : ""}
-                <p className="text-sm">Already have an account? <Link className="text-amber-400 hover:text-amber-500" href={"/signup"}>Login</Link></p>
+                <p className="text-sm">Already have an account? <Link className="text-amber-400 hover:text-amber-500" href={"/login"}>Login</Link></p>
             </div>
 
         </div>

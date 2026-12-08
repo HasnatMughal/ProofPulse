@@ -14,6 +14,7 @@ export default function createProject(){
     const [autoSlug, setAutoSlug] = useState('')
     const [user, setUser] = useState<any>({})
     const [projectCount, setProjectCount] = useState()
+    const [creating, setCreating] = useState(false)
     
 
 
@@ -55,22 +56,23 @@ useEffect(() => {
 
 
     const handleSubmit = async() => {
-        
+        setCreating(true)
         try {
             const res = await apiClient.post('/api/projects/createProject',{projectName:projectName, description:projectDesc, slug: slug? slug : autoSlug} )
             console.log(res)
             if(res.status === 200 || res.status === 201){
                 router.push(`/projects/${res.data.projectData._id}`)
-                console.log(res.data)
             }
         } catch (error) {
             console.log(error)
+        } finally{
+            setCreating(false)
         }
     }
 
     return(
         <div className="px-4 mx-auto w-full min-h-screen mt-10">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid md:grid-cols-2 gap-4">
             <div className="flex flex-col items-start bg-white border shadow-lg border-gray-200 rounded-2xl w-full p-8">
                 <h1 className="text-3xl font-semibold">Create new project</h1>
                 <p className="text-gray-600">Set up your new testimonial collection campaign</p>
@@ -97,13 +99,13 @@ useEffect(() => {
                     </div>
                    
                     <div className="flex gap-2 items-center self-end justify-end w-full">
-                        <button className="bg-amber-400 hover:bg-amber-500 text-white px-3 py-2 rounded-xl " type="submit">Create project</button>
-                        <Link href={'/projects'} className="bg-red-400 rounded-xl px-3 py-2 text-white hover:bg-red-500 ">Cancel</Link>
+                        <button className="bg-slate-800 hover:bg-slate-900 text-white px-3 py-2 rounded-xl " type="submit">{creating ? <p>Creating Project </p> : "Create project"}</button>
+                        <Link href={'/projects'} className="bg-red-600 rounded-xl px-3 py-2 text-white hover:bg-red-800 ">Cancel</Link>
                     </div>
                     
                 </form>
             </div>
-            <div className="bg-gray-300 w-full rounded-2xl p-16 ">
+            <div className="bg-gray-300 md:block hidden w-full rounded-2xl p-16 ">
                 <div className="bg-white mx-auto p-4 shadow-md rounded-2xl border border-gray-300 flex flex-col items-center min-h-96">
                     <p className="bg-green-300 text-green-700 px-2 rounded-lg ">Live Preview</p>
 

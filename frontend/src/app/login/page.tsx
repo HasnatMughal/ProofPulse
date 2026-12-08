@@ -2,6 +2,7 @@
 
 import Input from "@/components/Input"
 import Logo from "@/components/Logo"
+import LogoDark from "@/components/LogoDark"
 import { apiClient } from "@/lib/apiClient"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -28,7 +29,7 @@ export default function Login(){
     return(
         <div className="mx-auto w-full min-h-screen flex items-center justify-center bg-gray-300">
             <div className="bg-white dark:bg-[#121212]  w-full max-w-sm px-4 rounded-2xl shadow-xl flex flex-col py-12  gap-4 items-center border border-gray-100 dark:border-gray-800">
-                <Logo />
+                <LogoDark />
                 <form action="" className=" flex flex-col gap-4" onSubmit={(e) => {
                     e.preventDefault()
                     handleSubmit()
