@@ -16,6 +16,7 @@ function ProjectContent() {
     const [open, setOpen] = useState(false)
     const [copiedCollectionLink, setCopiedCollectionLink] = useState(false)
     const [copiedWallOfLove, setCopiedWallOfLove] = useState(false)
+    const [openLink, setOpenLink] = useState(false)
 
 
 
@@ -112,8 +113,10 @@ function ProjectContent() {
 
     const embedCodeForReact = `<iframe src="${origin}/embed/${project?.slug}" width="100%" height="600px" style={{border:"none", borderRadius:"16px"}} loading="lazy" title="Customer Testimonials" ></iframe>
      `
-    const embedCodeForHtml = `<iframe src="https://proof-pulse-one.vercel.app/embed/acme-launch" width="100%" height="600px" style="border :none; border-radius:16px; min-height:600px;" loading="lazy" title="Customer Testimonials" ></iframe>
+    const embedCodeForHtml = `<iframe src="${origin}/embed/${project?.slug}" width="100%" height="600px" style="border :none; border-radius:16px; min-height:600px;" loading="lazy" title="Customer Testimonials" ></iframe>
      `
+
+     const embedLink = `${origin}/embed/${project?.slug}`
 
 
     return (
@@ -140,7 +143,6 @@ function ProjectContent() {
         </button>
       </div>
 
-      {/* Stats & Collection Link */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-2xs flex flex-col justify-center">
           <p className="text-sm font-medium text-gray-500">Total Reviews</p>
@@ -176,8 +178,6 @@ function ProjectContent() {
           </div>
         </div>
       </div>
-
-      {/* Testimonials Section */}
       <div className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gray-100">
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
@@ -185,6 +185,56 @@ function ProjectContent() {
           </h2>
 
           <div className="flex items-center gap-2.5">
+            <button className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer" onClick={() => setOpenLink(!openLink)}>Export</button>
+            {openLink === true ? <div className='bg-white max-w-64 max-h-48 w-full '>
+                <div className="flex items-center">
+                    <button
+              type="button"
+              onClick={() => copyEmbed(embedCodeForReact)}
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer"
+            >
+              {copiedWallOfLove ? (
+                <>
+                  <Check className="w-4 h-4" /> Copied
+                </>
+              ) : (
+                <>
+                  <Share className="w-4 h-4" /> React
+                </>
+              )}
+            </button>
+                    <button
+              type="button"
+              onClick={() => copyEmbed(embedCodeForHtml)}
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer"
+            >
+              {copiedWallOfLove ? (
+                <>
+                  <Check className="w-4 h-4" /> Copied
+                </>
+              ) : (
+                <>
+                  <Share className="w-4 h-4" /> Html(For Wordpress,Wix and other platforms)
+                </>
+              )}
+            </button>
+                    <button
+              type="button"
+              onClick={() => copyEmbed(embedLink)}
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer"
+            >
+              {copiedWallOfLove ? (
+                <>
+                  <Check className="w-4 h-4" /> Copied
+                </>
+              ) : (
+                <>
+                  <Share className="w-4 h-4" /> Link {embedLink}
+                </>
+              )}
+            </button>
+                </div>
+            </div> : ""} 
             <button
               type="button"
               onClick={() => copyEmbed(embedCodeForReact)}
