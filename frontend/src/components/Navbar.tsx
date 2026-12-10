@@ -21,7 +21,7 @@ function Navbar() {
 
         const checkAuth = async () => {
 
-            if (pathName === "/login" || pathName === "/signup" || pathName.startsWith('/testimonials/submit') || pathName.startsWith('/embed')) {
+            if (pathName === "/login" || pathName === "/signup" || pathName.startsWith('/testimonials/submit') || pathName.startsWith('/embed') || pathName === '/') {
                 return
             }
             const userData = await getUser()
@@ -41,7 +41,7 @@ function Navbar() {
     
 
     console.log(user)
-    if (pathName === "/login" || pathName === "/signup" || pathName.startsWith('/testimonials/submit') || pathName.startsWith('/embed')) {
+    if (pathName === "/login" || pathName === "/signup" || pathName.startsWith('/testimonials/submit') || pathName.startsWith('/embed') || pathName === "/") {
         return null
     }
 

@@ -14,10 +14,13 @@ export default function SignUp(){
     const [password, setPassword] = useState('')
     const [resMsg, setResMsg] = useState('')
     const [showMsg, setShowMsg] = useState(false)
+    const [loading, setLoading] = useState(false)
+    const [errorMsg, setErrorMsg] = useState('')
 
     const router = useRouter()
 
     const handleSubmit = async() => {
+        setLoading(true)
         try {
             const res = await apiClient.post('/api/auth/signup', {userName,email, password})
             console.log(res)
@@ -28,7 +31,10 @@ export default function SignUp(){
                 }, 2000)
             }
         } catch (error) {
-            
+            setErrorMsg('Something went wrong')
+
+        } finally{
+            setLoading(false)
         }
     }
 
@@ -54,9 +60,9 @@ export default function SignUp(){
                     <p>Password</p>
                     <Input text={password} readonly={false} className="" placeholder="Enter your Password" onChangeFn={(e:any) => setPassword(e.target.value)} type="password" />
                 </div>
-                <button type="submit" className="w-full px-4 text-white py-2 rounded-2xl bg-amber-400 hover:bg-amber-500">Register</button>
+                <button type="submit" className="w-full px-4 text-white py-2 rounded-2xl bg-amber-400 hover:bg-amber-500">{loading === true ? "Registering" : "Register"}</button>
   </form>
-  {showMsg === true ? <p className="text-green-500">User registered successfully</p> : ""}
+  {errorMsg ? <p className="text-red-500">{errorMsg}</p> : ""}
                 <p className="text-sm">Already have an account? <Link className="text-amber-400 hover:text-amber-500" href={"/login"}>Login</Link></p>
             </div>
 

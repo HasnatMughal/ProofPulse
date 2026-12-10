@@ -34,7 +34,10 @@ const [errorMsg, setErrorMsg] = useState('')
     }, [slug])
     
     console.log(project)
+
+  
     const handleSubmit = async() => {
+     
         if(clientName === "" || clientRole === "" || rating === 0 || message === ''){
             setErrorMsg("You might left something empty. Please fill all the fields.")
             return
@@ -91,7 +94,7 @@ const [errorMsg, setErrorMsg] = useState('')
                                 <Star width={'36px'} height={'36px'} className={`cursor-pointer transition-colors ${
           starRating <= rating
             ? "fill-amber-400 text-amber-400"
-            : "text-gray-300"
+            : "text-gray-400"
         }`} onClick={() => {setRating(starRating)
                                     setActive(!active)
                                 }

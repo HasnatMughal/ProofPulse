@@ -12,9 +12,12 @@ export default function Login(){
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const router = useRouter()
+    const [loading, setLoading] = useState(false)
+    const [errorMsg, setErrorMsg] = useState('')
 
 
     const handleSubmit = async() => {
+        setLoading(true)
         try {
             const res = await apiClient.post('/api/auth/login', {email, password})
             console.log(res)
@@ -22,7 +25,7 @@ export default function Login(){
                 router.push('/dashboard')
             }
         } catch (error) {
-            
+            setErrorMsg("Login failed")
         }
     }
 
@@ -45,7 +48,7 @@ export default function Login(){
                     <p>Password</p>
                     <Input text={password} readonly={false} className="" placeholder="Enter your Password" onChangeFn={(e:any) => setPassword(e.target.value)} type="password" />
                 </div>
-                <button type="submit" className="w-full px-4 text-white py-2 rounded-2xl bg-amber-400 hover:bg-amber-500">Login</button>
+                <button type="submit" className="w-full px-4 text-white py-2 rounded-2xl bg-amber-400 hover:bg-amber-500">{loading === true ? "Logging in" : "Login" }</button>
   </form>
                 <p className="text-sm">Don't have an account? <Link className="text-amber-400 hover:text-amber-500" href={"/signup"}>Register now</Link></p>
             </div>

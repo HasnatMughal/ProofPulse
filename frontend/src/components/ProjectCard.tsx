@@ -60,13 +60,11 @@ export default function ProjectCard({
           </span>
         </div>
 
-        {/* Optional Description */}
         <p className="text-xs text-gray-500 line-clamp-2 min-h-[32px]">
           {description || "Share your collection link with clients to start gathering testimonials."}
         </p>
       </div>
 
-      {/* 2. MIDDLE: Review Count */}
       <div className="my-5">
         <p className="text-[11px] font-medium text-gray-400 uppercase tracking-wider">
           Review Count
@@ -77,7 +75,6 @@ export default function ProjectCard({
         </div>
       </div>
 
-      {/* 3. BOTTOM: Copy Link & Manage Button */}
       <div className="flex items-center justify-between w-full pt-4 border-t border-gray-100 gap-2">
         <button
           type="button"

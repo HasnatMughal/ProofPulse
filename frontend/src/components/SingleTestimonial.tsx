@@ -21,7 +21,6 @@ function SingleTestimonial({
      review,
      projectId
    }: TestimonialProps) {
-     // Safe check: image tabhi dikhao jab waqai valid string ho
      const hasValidImage = clientImage && clientImage.trim() !== "";
      const [projectName, setProjectName] = useState('')
      
@@ -42,7 +41,6 @@ function SingleTestimonial({
      return (
        <div className="group flex flex-col justify-between bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-indigo-100 hover:-translate-y-0.5 transition-all duration-200 rounded-2xl p-5 gap-3.5">
          <div className="flex flex-col gap-3">
-           {/* Top Row: Avatar + Name/Role */}
              <p className="text-lg  text-gray-500 truncate w-full">
                 Project: <Link className='text-blue-600 hover:text-blue-700' href={`/projects/${projectId}`}>{projectName}</Link>
                </p>
@@ -59,7 +57,6 @@ function SingleTestimonial({
                    {clientName?.slice(0, 2) || "CL"}
                  </div>
                )}
-               {/* Chota Verified Tick (Pro SaaS Feel ke liye) */}
                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 fill-white absolute -bottom-0.5 -right-0.5" />
              </div>
    
@@ -74,7 +71,6 @@ function SingleTestimonial({
              </div>
            </div>
    
-           {/* Middle Row: Compact Stars */}
            <div className="flex items-center gap-0.5">
              {[1, 2, 3, 4, 5].map((starRating) => (
                <Star
@@ -88,7 +84,6 @@ function SingleTestimonial({
              ))}
            </div>
    
-           {/* Bottom Row: Review Text */}
            <p className="text-sm text-gray-600 leading-relaxed break-words">
              "{review}"
            </p>

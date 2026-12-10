@@ -15,6 +15,7 @@ export default function createProject(){
     const [user, setUser] = useState<any>({})
     const [projectCount, setProjectCount] = useState()
     const [creating, setCreating] = useState(false)
+    const [errorMsg, setErrorMsg] = useState('')
     
 
 
@@ -56,7 +57,13 @@ useEffect(() => {
 
 
     const handleSubmit = async() => {
+        if(projectName === '' || projectDesc === ''){
+            setErrorMsg("This field must not be empty")
+            return
+        }
+
         setCreating(true)
+
         try {
             const res = await apiClient.post('/api/projects/createProject',{projectName:projectName, description:projectDesc, slug: slug? slug : autoSlug} )
             console.log(res)

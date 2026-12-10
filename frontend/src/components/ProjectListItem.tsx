@@ -40,7 +40,6 @@ function ProjectListItem({ id, title, status, createdAt }: ProjectItemProps) {
 
   return (
     <div className="group flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4 w-full bg-white border border-gray-100 hover:border-indigo-200 hover:bg-slate-50/60 rounded-xl px-5 py-4 shadow-2xs transition-all cursor-pointer">
-      {/* Left: Avatar + Title + Formatted Date */}
       <div className="flex items-center gap-3.5 min-w-0">
         <div className="w-10 h-10 shrink-0 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">
           {title?.slice(0, 2).toUpperCase()}
@@ -55,7 +54,6 @@ function ProjectListItem({ id, title, status, createdAt }: ProjectItemProps) {
         </div>
       </div>
 
-      {/* Right (Desktop) / Bottom Bar (Mobile): Reviews + Status */}
       <div className="flex items-center justify-between md:justify-end gap-6 pt-3 md:pt-0 border-t border-gray-100 md:border-t-0">
         <div className="flex items-baseline gap-1.5 md:block md:text-right">
           <p className="text-sm font-bold text-gray-900">{review}</p>

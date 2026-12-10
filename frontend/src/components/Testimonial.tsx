@@ -24,7 +24,6 @@ function Testimonial({
 }: TestimonialProps) {
   return (
     <div className="w-full bg-white border border-gray-200 hover:border-gray-300 rounded-2xl p-4 sm:p-5 shadow-2xs transition-all flex flex-col gap-3">
-      {/* Top Row: Client Info + Actions */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-11 h-11 shrink-0 rounded-full overflow-hidden border border-gray-100">
@@ -51,7 +50,6 @@ function Testimonial({
           </div>
         </div>
 
-        {/* Action Buttons */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -91,7 +89,6 @@ function Testimonial({
         ))}
       </div>
 
-      {/* Review Text */}
       <p className="text-sm text-gray-700 leading-relaxed ">
         {review}
       </p>

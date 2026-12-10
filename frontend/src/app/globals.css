@@ -12,3 +12,7 @@ p,li,input{
 li{
   list-style: none;
 }
+
+.landingpageLi{
+  font-size:16px;
+}

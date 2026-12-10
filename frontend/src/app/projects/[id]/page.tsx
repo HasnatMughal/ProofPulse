@@ -110,7 +110,9 @@ function ProjectContent() {
 
     const collectionLink: any = `${origin}/testimonials/submit/${project?.slug}`;
 
-    const embedCode = `<iframe src="${origin}/embed/${project?.slug}" width="100%" height="600px" style={{border:"none", borderRadius:"16px"}} loading="lazy" title="Customer Testimonials" ></iframe>
+    const embedCodeForReact = `<iframe src="${origin}/embed/${project?.slug}" width="100%" height="600px" style={{border:"none", borderRadius:"16px"}} loading="lazy" title="Customer Testimonials" ></iframe>
+     `
+    const embedCodeForHtml = `<iframe src="https://proof-pulse-one.vercel.app/embed/acme-launch" width="100%" height="600px" style="border :none; border-radius:16px; min-height:600px;" loading="lazy" title="Customer Testimonials" ></iframe>
      `
 
 
@@ -185,7 +187,7 @@ function ProjectContent() {
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => copyEmbed(embedCode)}
+              onClick={() => copyEmbed(embedCodeForReact)}
               className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer"
             >
               {copiedWallOfLove ? (

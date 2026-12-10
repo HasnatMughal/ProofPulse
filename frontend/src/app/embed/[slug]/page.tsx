@@ -36,7 +36,7 @@ function ProjectContent(){
         <div className="min-h-screen w-full bg-slate-50/50 py-10 px-4 sm:px-6 lg:px-8 relative">
   <div className="max-w-6xl mx-auto">
     
-    {/* Optional Header (Agar rakhna chaho) */}
+    
     <div className="text-center mb-10">
       <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
         Wall of Love
@@ -46,7 +46,7 @@ function ProjectContent(){
       </p>
     </div>
 
-    {/* 1. Loading State */}
+    
     {loading ? (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[1, 2, 3].map((n) => (
@@ -57,7 +57,7 @@ function ProjectContent(){
         ))}
       </div>
     ) : testimonials && testimonials.length > 0 ? (
-      /* 2. Responsive Grid with Proper Gap & Key */
+      
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
         {testimonials.map((testi: any) => (
           <div key={testi._id} className="w-full">
