@@ -186,8 +186,8 @@ function ProjectContent() {
 
           <div className="flex items-center gap-2.5">
             <button className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer" onClick={() => setOpenLink(!openLink)}>Export</button>
-            {openLink === true ? <div className='bg-white max-w-64 max-h-48 w-full '>
-                <div className="flex items-center">
+            {openLink === true ? <div className='bg-white max-w-64 border rounded-xl   w-full '>
+                <div className="flex items-center flex-col">
                     <button
               type="button"
               onClick={() => copyEmbed(embedCodeForReact)}
@@ -235,7 +235,7 @@ function ProjectContent() {
             </button>
                 </div>
             </div> : ""} 
-            <button
+            {/* <button
               type="button"
               onClick={() => copyEmbed(embedCodeForReact)}
               className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer"
@@ -249,7 +249,7 @@ function ProjectContent() {
                   <Share className="w-4 h-4" /> Export
                 </>
               )}
-            </button>
+            </button> */}
 
             <Link
               href={project?.slug ? `/embed/${project.slug}` : "#"}
