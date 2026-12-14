@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 import Logo from './Logo'
-import { LayoutDashboardIcon, Layers, MessageSquareQuote, Heart, SlidersHorizontal, Crown, XIcon } from 'lucide-react'
+import { LayoutDashboardIcon, Layers, MessageSquareQuote, Heart, SlidersHorizontal, Crown, XIcon, Menu } from 'lucide-react'
 import getUser from '@/lib/getUser'
 import Image from 'next/image'
 
@@ -50,7 +50,7 @@ function Navbar() {
         <>
             <div className='flex md:hidden  items-center bg-gray-900 px-4 w-full justify-between'>
                 <Logo />
-                {isOpen ? <XIcon className='text-white' onClick={() => setIsOpen(!isOpen)} /> : <SlidersHorizontal className='text-white' onClick={() => setIsOpen(!isOpen)} />}
+                {isOpen ? <XIcon className='text-white' onClick={() => setIsOpen(!isOpen)} /> : <Menu className='text-white' onClick={() => setIsOpen(!isOpen)} />}
             </div>
 
             {isOpen ? <div className='   flex md:hidden top-0 border-r border-gray-200 bg-gray-900  text-sm w-full  items-start  py-4  flex-col   gap-2 text-white'>
