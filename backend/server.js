@@ -14,10 +14,29 @@ const app = express()
 app.use(express.json())
 app.use(cookieParser())
 
-app.use(cors({
-    origin: "https://proof-pulse-one.vercel.app",
-    credentials:true
-}))
+// app.use(cors({
+//     origin: "https://proof-pulse-one.vercel.app",
+//     credentials:true
+// }))
+
+const allowedOrigins = [
+  "https://proof-pulse-one.vercel.app",
+  "http://localhost:3000",
+  process.env.CLIENT_URL, // optional if set in Railway env vars
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
 
 app.use((req,res,next) => {
     console.log(req.path, req.method)

@@ -2,7 +2,7 @@
 
 import Testimonial from "@/components/Testimonial";
 import { apiClient } from "@/lib/apiClient";
-import { Check, Copy, Share, Trash, View } from "lucide-react";
+import { Check, Code2, Copy, Globe, Link2, Share, Trash, Upload, View } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -17,6 +17,28 @@ function ProjectContent() {
     const [copiedCollectionLink, setCopiedCollectionLink] = useState(false)
     const [copiedWallOfLove, setCopiedWallOfLove] = useState(false)
     const [openLink, setOpenLink] = useState(false)
+    const [copiedType,setCopiedType] = useState<"Html" | "react" | "link" | null>(null)
+
+
+    const [origin, setOrigin] = useState<any>('')
+
+    useEffect(() => {
+  setOrigin(window.location.origin);
+}, []);
+    
+
+
+     function copyEmbed(text: any) {
+        navigator.clipboard.writeText(text)
+    }
+
+    const handleCopyOption = (type: "Html" | "react" | "link" ,value: string) => {
+        copyEmbed(value)
+        setCopiedType(type)
+        setTimeout(() => {
+            setCopiedType((prev) => prev === type ? null : prev)
+        },2000)
+    }
 
 
 
@@ -101,13 +123,9 @@ function ProjectContent() {
             
         }
     }
-    function copyEmbed(text: any) {
-        setCopiedWallOfLove(true)
-        navigator.clipboard.writeText(text)
-        
-    }
+   
 
-    const origin = typeof window !== undefined ? window.location.origin : ''
+    // const origin = typeof window !== undefined ? window.location.origin : ''
 
     const collectionLink: any = `${origin}/testimonials/submit/${project?.slug}`;
 
@@ -185,56 +203,105 @@ function ProjectContent() {
           </h2>
 
           <div className="flex items-center gap-2.5">
-            <button className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer" onClick={() => setOpenLink(!openLink)}>Export</button>
-            {openLink === true ? <div className='bg-white max-w-64 border rounded-xl   w-full '>
-                <div className="flex items-center flex-col">
-                    <button
-              type="button"
-              onClick={() => copyEmbed(embedCodeForReact)}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer"
-            >
-              {copiedWallOfLove ? (
-                <>
-                  <Check className="w-4 h-4" /> Copied
-                </>
-              ) : (
-                <>
-                  <Share className="w-4 h-4" /> React
-                </>
-              )}
-            </button>
-                    <button
-              type="button"
-              onClick={() => copyEmbed(embedCodeForHtml)}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer"
-            >
-              {copiedWallOfLove ? (
-                <>
-                  <Check className="w-4 h-4" /> Copied
-                </>
-              ) : (
-                <>
-                  <Share className="w-4 h-4" /> Html(For Wordpress,Wix and other platforms)
-                </>
-              )}
-            </button>
-                    <button
-              type="button"
-              onClick={() => copyEmbed(embedLink)}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer"
-            >
-              {copiedWallOfLove ? (
-                <>
-                  <Check className="w-4 h-4" /> Copied
-                </>
-              ) : (
-                <>
-                  <Share className="w-4 h-4" /> Link {embedLink}
-                </>
-              )}
-            </button>
-                </div>
-            </div> : ""} 
+           <div className="relative inline-block">
+  
+  <button
+    type="button"
+    onClick={() => setOpenLink(!openLink)}
+    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2 rounded-xl transition-colors cursor-pointer shadow-xs"
+  >
+    <Upload className="w-4 h-4" />
+    <span>Export</span>
+  </button>
+
+ 
+  {openLink && (
+    <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-2xl shadow-xl p-2 z-50">
+      <div className="px-2.5 py-1.5 border-b border-slate-100 mb-1.5">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Share &amp; Embed Options
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <button
+          type="button"
+          onClick={() => handleCopyOption("react", embedCodeForReact)}
+          className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors cursor-pointer group"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="h-8 w-8 shrink-0 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+              <Code2 className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-slate-900">React / Next.js</p>
+              <p className="text-[11px] text-slate-500 truncate">Copy JSX component snippet</p>
+            </div>
+          </div>
+          <span className="shrink-0 text-xs font-medium text-indigo-600">
+            {copiedType === "react" ? (
+              <span className="inline-flex items-center gap-1 text-emerald-600">
+                <Check className="w-3.5 h-3.5" /> Copied
+              </span>
+            ) : (
+              "Copy"
+            )}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleCopyOption("Html", embedCodeForHtml)}
+          className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors cursor-pointer group"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="h-8 w-8 shrink-0 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center group-hover:bg-slate-900 group-hover:text-white transition-colors">
+              <Globe className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-slate-900">HTML Embed</p>
+              <p className="text-[11px] text-slate-500 truncate">WordPress, Wix &amp; other sites</p>
+            </div>
+          </div>
+          <span className="shrink-0 text-xs font-medium text-indigo-600">
+            {copiedType === "Html" ? (
+              <span className="inline-flex items-center gap-1 text-emerald-600">
+                <Check className="w-3.5 h-3.5" /> Copied
+              </span>
+            ) : (
+              "Copy"
+            )}
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => handleCopyOption("link", embedLink)}
+          className="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left hover:bg-slate-50 transition-colors cursor-pointer group"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="h-8 w-8 shrink-0 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+              <Link2 className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-slate-900">Public Link</p>
+              <p className="text-[11px] text-slate-500 truncate">{embedLink}</p>
+            </div>
+          </div>
+          <span className="shrink-0 text-xs font-medium text-indigo-600">
+            {copiedType === "link" ? (
+              <span className="inline-flex items-center gap-1 text-emerald-600">
+                <Check className="w-3.5 h-3.5" /> Copied
+              </span>
+            ) : (
+              "Copy"
+            )}
+          </span>
+        </button>
+      </div>
+    </div>
+  )}
+</div>
             {/* <button
               type="button"
               onClick={() => copyEmbed(embedCodeForReact)}

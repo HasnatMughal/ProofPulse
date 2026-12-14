@@ -20,6 +20,13 @@ export default function SignUp(){
     const router = useRouter()
 
     const handleSubmit = async() => {
+        if(userName === '' || email === '' || password === ''){
+            setErrorMsg("Fields are empty.Please fill all the fields")
+            setTimeout(() => {
+                setErrorMsg('')
+            },2000)
+            return
+        }
         setLoading(true)
         try {
             const res = await apiClient.post('/api/auth/signup', {userName,email, password})

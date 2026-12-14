@@ -2,6 +2,7 @@
 
 import { apiClient } from "@/lib/apiClient"
 import getUser from "@/lib/getUser"
+import { Eye, EyeClosed } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -9,7 +10,7 @@ import { useEffect, useState } from "react"
 
 export default function Settings(){
     const [name, setName] = useState('')
-    const [userAvatar, setUserAvatar] = useState('')
+    const [userAvatar, setUserAvatar] = useState<File | null | string>('')
     const [password, setPassword] = useState('')
     const [currentPass, setCurrentPass] = useState('')
     const router = useRouter()
@@ -18,6 +19,32 @@ export default function Settings(){
     const [user, setUser] = useState<any>()
     const [userProjects, setUserProjects] = useState<any>()
     const [userTestimonials, setUserTestimonials] = useState<any>()
+    const [saving, setSaving] = useState(false)
+    const [showPass, setShowPass] = useState(false)
+    const [showCurrPass, setShowCurrPass] = useState(false)
+
+    const MAX_FILE_SIZE = 2 * 1024 * 1024
+
+    const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target?.files?.[0]
+
+        if(!file) return;
+
+        if(file.size > MAX_FILE_SIZE){
+            alert("Image size must be less than 2 MB")
+            e.target.value = ''
+            return
+        }
+
+        if(!file.type.startsWith("image/")){
+            alert("Please select a valid image file");
+            e.target.value = '';
+            return
+
+        }
+
+        setUserAvatar(file)
+    }
 
     const [open, setOpen] = useState(false)
 
@@ -58,6 +85,7 @@ export default function Settings(){
     }
 
     const handleSubmit = async() => {
+        setSaving(true)
         try {
             let imageUrl = ''
 
@@ -85,8 +113,11 @@ export default function Settings(){
                 router.refresh()
                 setUser(res.data.userUpdate)
             }
+            setSaving(false)
         } catch (error) {
             console.log(error)
+        } finally{
+            setSaving(false)
         }
     }
 
@@ -191,7 +222,7 @@ export default function Settings(){
         id="avatar-upload"
         accept="image/*"
         className="hidden"
-        onChange={(e: any) => setUserAvatar(e.target.files?.[0])}
+        onChange={(e: any) => handleFileUpload(e)}
       />
       <label
         htmlFor="avatar-upload"
@@ -227,7 +258,7 @@ export default function Settings(){
       type="button"
       className="px-5 py-2.5 text-sm font-medium text-white bg-gray-900 rounded-xl hover:bg-gray-800 cursor-pointer transition"
     >
-      Save Changes
+      {saving ? "Saving..." :"Save Changes"}
     </button>
   </div>
 </div>
@@ -239,23 +270,31 @@ export default function Settings(){
     <form className="flex flex-col  w-full">
         <div className="flex flex-col gap-1.5 ">
       <label className="text-sm font-medium text-gray-700">Current password</label>
+      <div className="w-full flex items-center gap-2">
       <input
-        type="text"
+        type={showCurrPass ? "text" : "password"}
         value={currentPass}
         onChange={(e: any) => setCurrentPass(e.target.value)}
         placeholder="Enter your current password"
         className="w-full px-3.5 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2  focus:ring-gray-900/10 focus:border-gray-400 transition"
       />
+      <button type="button" className="w-4 h-4 text-gray-600" onClick={(e:any) => {e.preventDefault()
+        setShowCurrPass(!showCurrPass)}}>{showCurrPass ? <EyeClosed /> : <Eye />}</button>
+        </div>
     </div>
     <div className="flex flex-col gap-1.5">
       <label className="text-sm font-medium text-gray-700">New Password</label>
+      <div className="w-full flex items-center gap-2">
       <input
-        type="text"
+        type={showPass ? "text" : "password"}
         value={password}
         onChange={(e: any) => setPassword(e.target.value)}
         placeholder="Enter the new password"
         className="w-full px-3.5 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400 transition"
       />
+      <button type="button" className="w-4 h-4 text-gray-600" onClick={(e:any) => {e.preventDefault()
+        setShowPass(!showPass)}}>{showPass ? <EyeClosed /> : <Eye />}</button>
+        </div>
       <div className="mt-6 flex justify-end items-end w-full">
     <button onClick={(e:any) => {
         e.preventDefault()

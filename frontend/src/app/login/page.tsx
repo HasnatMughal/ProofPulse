@@ -17,6 +17,13 @@ export default function Login(){
 
 
     const handleSubmit = async() => {
+        if(email === '' || password === ''){
+            setErrorMsg('Fields are empty.Please fill all the fields')
+            setTimeout(() => {
+                setErrorMsg('')
+            },2000)
+            return
+        }
         setLoading(true)
         try {
             const res = await apiClient.post('/api/auth/login', {email, password})
@@ -24,8 +31,11 @@ export default function Login(){
             if(res.status === 200){
                 router.push('/dashboard')
             }
+            setLoading(false)
         } catch (error) {
             setErrorMsg("Login failed")
+        }finally{
+            setLoading(false)
         }
     }
 
@@ -48,8 +58,9 @@ export default function Login(){
                     <p>Password</p>
                     <Input text={password} readonly={false} className="" placeholder="Enter your Password" onChangeFn={(e:any) => setPassword(e.target.value)} type="password" />
                 </div>
-                <button type="submit" className="w-full px-4 text-white py-2 rounded-2xl bg-amber-400 hover:bg-amber-500">{loading === true ? "Logging in" : "Login" }</button>
+                <button type="submit" className="w-full px-4 text-white py-2 rounded-2xl bg-amber-400 hover:bg-amber-500">{loading === true ? "Logging in..." : "Login" }</button>
   </form>
+  {errorMsg && <p className="text-sm text-red-500">{errorMsg}</p>}
                 <p className="text-sm">Don't have an account? <Link className="text-amber-400 hover:text-amber-500" href={"/signup"}>Register now</Link></p>
             </div>
 

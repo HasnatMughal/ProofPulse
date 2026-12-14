@@ -53,7 +53,7 @@ function Navbar() {
                 {isOpen ? <XIcon className='text-white' onClick={() => setIsOpen(!isOpen)} /> : <SlidersHorizontal className='text-white' onClick={() => setIsOpen(!isOpen)} />}
             </div>
 
-            {isOpen ? <div className='  sticky flex md:hidden top-0 border-r border-gray-200 bg-gray-900  text-sm w-full  items-start  py-4  flex-col   gap-2 text-white'>
+            {isOpen ? <div className='   flex md:hidden top-0 border-r border-gray-200 bg-gray-900  text-sm w-full  items-start  py-4  flex-col   gap-2 text-white'>
 
 
 
@@ -91,7 +91,7 @@ function Navbar() {
                 </ul>
                 <div className='flex gap-2 items-center mt-auto self-start border-b p-2 border-white/10 w-full'>
                     <div className='flex items-center gap-2'>
-                        {user?.avatar ? <Image src={user?.avatar} width={48} height={48} className='rounded-full' alt='user-pic' /> :  <div className='w-12 h-12 flex items-center justify-center bg-gray-800 text-white rounded-full border border-gray-200'>{user?.userName?.slice(0, 2).toUpperCase()}</div>}
+                        {user?.avatar ? <Image src={user?.avatar} width={48} height={48} className='rounded-full w-12 h-12 object-cover shrink-0' alt='user-pic' /> :  <div className='w-12 h-12 flex items-center justify-center bg-gray-800 text-white rounded-full border border-gray-200'>{user?.userName?.slice(0, 2).toUpperCase()}</div>}
                         <div>
                             <h2 className='font-semibold capitalize '>{user?.userName}</h2>
                             <p className='text-gray-400 text-xs'>{user?.email}</p>
