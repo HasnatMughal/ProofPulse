@@ -216,7 +216,7 @@ function ProjectContent() {
 
  
   {openLink && (
-    <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-2xl shadow-xl p-2 z-50">
+    <div className="absolute left-0 md:right-0 mt-2 w-72 sm:w-80 bg-white border border-slate-200 rounded-2xl shadow-xl p-2 z-50">
       <div className="px-2.5 py-1.5 border-b border-slate-100 mb-1.5">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
           Share &amp; Embed Options
